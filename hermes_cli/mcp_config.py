@@ -222,8 +222,8 @@ def _probe_single_server(
     tools_found: List[Tuple[str, str]] = []
 
     async def _probe():
-        server = await asyncio.wait_for(
-            _connect_server(name, config), timeout=connect_timeout
+        server = await _connect_server(
+            name, config
         )
         for t in server._tools:
             desc = getattr(t, "description", "") or ""
